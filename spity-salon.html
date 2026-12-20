@@ -6,7 +6,7 @@
 <title>Spity — Salon</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--fond:url(spity-fond.jpg);--glass:rgba(14,22,70,.42);--line:rgba(255,255,255,.32);
+:root{--fond:url(salon/image/spity-fond.jpg);--glass:rgba(14,22,70,.42);--line:rgba(255,255,255,.32);
 --violet:#7a57f5;--violet-top:#9170ff;--violet-edge:#3f26a8;--sun:#ffc23d;--sun-top:#ffd96e;--sun-edge:#c27f00;
 --font:"Baloo 2","Nunito",system-ui,-apple-system,sans-serif;box-sizing:border-box;
 padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -113,7 +113,7 @@ body{animation:in .35s ease-out}
   <div class="side" id="sr"></div>
   <div class="code glass" id="codeTxt">······</div>
   <button class="btn" id="hB">Retour</button>
-  <img class="fish" src="spity-poisson-face.png" alt="">
+  <img class="fish" src="salon/image/spity-poisson-face.png" alt="">
   <button class="btn sun" id="hG">Démarrer</button>
 </section>
 
@@ -122,7 +122,7 @@ body{animation:in .35s ease-out}
   <h2>Entrez le code</h2>
   <input class="in" id="codeIn" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="······" aria-label="Code du salon">
   <div class="sc">Scannez<button class="cam" id="camB" aria-label="Scanner le QR code"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button></div>
-  <img class="fish" src="spity-poisson-face.png" alt="">
+  <img class="fish" src="salon/image/spity-poisson-face.png" alt="">
 </section>
 
 <section id="profile" class="scr">
@@ -143,9 +143,9 @@ body{animation:in .35s ease-out}
 <section id="wait" class="scr">
   <button class="back glass" id="wQuit">← Quitter</button>
   <h2 id="wTxt">En attente<br>de l’hôte</h2>
-  <img class="fish" src="spity-poisson-face.png" alt="">
+  <img class="fish" src="salon/image/spity-poisson-face.png" alt="">
   <button class="btn" id="wShop" style="display:inline-flex;align-items:center;gap:10px">
-  <img src="spity-piece.png" alt="" style="width:1.4em;height:1.4em;object-fit:contain">
+  <img src="salon/image/spity-piece.png" alt="" style="width:1.4em;height:1.4em;object-fit:contain">
   Magasin
 </button>
   <button class="btn sun" id="wGo" hidden>Démarrer</button>
@@ -174,30 +174,30 @@ body{animation:in .35s ease-out}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="spity-avatar.js"></script>
-<script src="spity-equipes.js"></script>
-<script src="spity-jeux.js"></script>
-<script src="spity-scores.js"></script>
-<script src="spity-undersea.js"></script>
-<script src="spity-bzzz.js"></script>
-<script src="spity-bzzz-mots.js"></script>
-<script src="spity-bzzz-partie.js"></script>
-<script src="spity-bzzz-tour.js"></script>
-<script src="spity-bzzz-buzzer.js"></script>
-<script src="spity-bzzz-qcm.js"></script>
-<script src="spity-undersea-mots.js"></script>
-<script src="spity-undersea-partie.js"></script>
-<script src="spity-local.js"></script>
-<script src="spity-local-undersea.js"></script>
-<script src="spity-cameleon-config.js"></script>
-<script src="spity-cameleon-map.js"></script>
-<script src="spity-cameleon-mission.js"></script>
-<script src="spity-cameleon-moteur.js"></script>
-<script src="spity-cameleon-vote.js"></script>
-<script src="spity-cameleon-partie.js"></script>
-<script src="spity-cameleon-menu.js"></script>
+<script src="salon/spity-avatar.js"></script>
+<script src="salon/spity-equipes.js"></script>
+<script src="salon/spity-jeux.js"></script>
+<script src="salon/spity-scores.js"></script>
+<script src="undersea/spity-undersea.js"></script>
+<script src="bzzz/spity-bzzz.js"></script>
+<script src="bzzz/spity-bzzz-mots.js"></script>
+<script src="bzzz/spity-bzzz-partie.js"></script>
+<script src="bzzz/spity-bzzz-tour.js"></script>
+<script src="bzzz/spity-bzzz-buzzer.js"></script>
+<script src="bzzz/spity-bzzz-qcm.js"></script>
+<script src="undersea/spity-undersea-mots.js"></script>
+<script src="undersea/spity-undersea-partie.js"></script>
+<script src="local/spity-local.js"></script>
+<script src="local/spity-local-undersea.js"></script>
+<script src="cameleon/spity-cameleon-config.js"></script>
+<script src="cameleon/spity-cameleon-map.js"></script>
+<script src="cameleon/spity-cameleon-mission.js"></script>
+<script src="cameleon/spity-cameleon-moteur.js"></script>
+<script src="cameleon/spity-cameleon-vote.js"></script>
+<script src="cameleon/spity-cameleon-partie.js"></script>
+<script src="cameleon/spity-cameleon-menu.js"></script>
 <script>
-var DEMO=false,PRE="spity-",FISH="spity-poisson-face.png";
+var DEMO=false,PRE="spity-",FISH="salon/image/spity-poisson-face.png";
 var MODE_LOCAL=new URLSearchParams(location.search).get("mode")==="local";
 function $(i){return document.getElementById(i)}
 function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2400)}
@@ -611,7 +611,7 @@ function dessinerMagasinWait(){
   coins.style.display="inline-flex";
 coins.style.alignItems="center";
 coins.style.gap="8px";
-coins.innerHTML='<img src="spity-piece.png" alt="" style="width:1.3em;height:1.3em;object-fit:contain"> '+nb+" pièce"+(nb>1?"s":"");
+coins.innerHTML='<img src="salon/image/spity-piece.png" alt="" style="width:1.3em;height:1.3em;object-fit:contain"> '+nb+" pièce"+(nb>1?"s":"");
   var close=document.createElement("button");close.className="btn";close.style.padding="8px 16px 10px";close.style.fontSize="1rem";
   close.textContent="Fermer";
   close.onclick=function(){$("waitShop").classList.remove("on")};
@@ -666,7 +666,7 @@ coins.innerHTML='<img src="spity-piece.png" alt="" style="width:1.3em;height:1.3
         btn.disabled=equipe;
         btn.onclick=function(){
           Avatar.mine[it.type]=it.id;
-          try{localStorage.setItem("spity-equipe",JSON.stringify(Avatar.mine))}catch(e){}
+          try{localStorage.setItem("salon/spity-equipe",JSON.stringify(Avatar.mine))}catch(e){}
           syncProfil();dessinerMagasinWait();
         };
       }else{
@@ -674,12 +674,12 @@ coins.innerHTML='<img src="spity-piece.png" alt="" style="width:1.3em;height:1.3
         btn.style.alignItems="center";
         btn.style.justifyContent="center";
         btn.style.gap="6px";
-        btn.innerHTML='<img src="spity-piece.png" alt="" style="width:1.2em;height:1.2em;object-fit:contain"> '+it.prix;
+        btn.innerHTML='<img src="salon/image/spity-piece.png" alt="" style="width:1.2em;height:1.2em;object-fit:contain"> '+it.prix;
         btn.disabled=Avatar.pieces()<it.prix;
         btn.onclick=function(){
           if(Avatar.acheter(it)==="ok"){
             Avatar.mine[it.type]=it.id;
-            try{localStorage.setItem("spity-equipe",JSON.stringify(Avatar.mine))}catch(e){}
+            try{localStorage.setItem("salon/spity-equipe",JSON.stringify(Avatar.mine))}catch(e){}
             syncProfil();
             toast(it.nom+" acheté et équipé !");
             dessinerMagasinWait();
