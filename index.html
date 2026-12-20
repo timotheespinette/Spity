@@ -27,7 +27,7 @@ body{
   margin:0;height:100%;font-family:var(--font);color:var(--text);
   background:
     linear-gradient(180deg,rgba(10,30,90,.35),transparent 22%),
-    url("spity-fond.png") center bottom/cover no-repeat;
+    url("salon/image/spity-fond.png") center bottom/cover no-repeat;
   background-color:#0a6fd6;
   -webkit-tap-highlight-color:transparent;
 }
@@ -104,7 +104,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div class="screen" id="screen">
   <header class="top">
     <button class="pill" data-go="spity-magasin.html" aria-label="Ouvrir le magasin">
-      <img class="coin" src="spity-piece.png" alt="" width="42" height="42">Magasin
+      <img class="coin" src="salon/image/spity-piece.png" alt="" width="42" height="42">Magasin
     </button>
     <button class="icon-btn" id="openSettings" aria-label="Ouvrir les paramètres">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -115,11 +115,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     <h1 class="sr">Spity</h1>
     <canvas class="fish" id="fishCanvas" width="960" height="700" role="img" aria-label="Spity, la mascotte poisson-globe"></canvas>
     <!-- vidéo source : image couleur à gauche, transparence à droite -->
-    <video class="fish-src" id="fishSrc" src="spity-poisson-alpha.mp4" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
+    <video class="fish-src" id="fishSrc" src="salon/image/spity-poisson-alpha.mp4" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
     <!-- si WebGL est bloqué (ex. fichier ouvert hors serveur) : WebM transparent -->
     <video class="fish" id="fishWebm" muted loop playsinline disablepictureinpicture preload="none" hidden aria-label="Spity, la mascotte poisson-globe"></video>
     <!-- dernier secours -->
-    <video class="fish" id="fishFallback" src="spity-poisson.mp4" poster="spity-poisson-poster.jpg" muted loop playsinline disablepictureinpicture preload="none" hidden aria-label="Spity, la mascotte poisson-globe"></video>
+    <video class="fish" id="fishFallback" src="salon/image/spity-poisson.mp4" poster="salon/image/spity-poisson-poster.jpg" muted loop playsinline disablepictureinpicture preload="none" hidden aria-label="Spity, la mascotte poisson-globe"></video>
   </main>
 
   <nav class="actions" aria-label="Choisir comment jouer">
@@ -153,7 +153,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   function useWebm(){
     if(failed)return;failed=true;
     c.hidden=true;v.pause();v.remove();
-    wm.src="spity-poisson-alpha.webm";wm.hidden=false;
+    wm.src="salon/image/spity-poisson-alpha.webm";wm.hidden=false;
     wm.addEventListener("error",function(){wm.remove();fallback()});
     if(!calm){wm.play().catch(function(){});
       document.addEventListener("pointerdown",function(){if(wm.paused)wm.play().catch(function(){})},{once:true})}
