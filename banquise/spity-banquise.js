@@ -120,8 +120,8 @@ function podium(rang){
  [1,0,2,3].forEach(function(i){var c=rang[i];if(!c)return;var a=el("div"),v=el("canvas");v.width=v.height=220;apercu(v,c.o.v,c.o.col);
   var m=el("div","bqb",i+1);m.style.height=[24,17,11,6][i]+"vh";m.style.background=["#ffd04a","#d5dfec","#dd9a62","#8fb6cc"][i];
   a.append(v,el("div",null,c.j.name),el("div",null,temps(c.total)),el("div",null,"Meilleur "+temps(c.best)+(c.best===bm?" ★":"")),m);d.appendChild(a)});
- rang.forEach(function(c,i){var n=(i===0?2:i===1?1:0)+(c.best===bm?1:0);
-  if(n&&window.donnerPieces)donnerPieces(c.j.id,n);O.envoyer(c.j.id,{t:"bq:pos",p:i+1,n:n})});
+ if(window.Scores)Scores.ajouter(rang[0].j.id,1);
+ rang.forEach(function(c,i){O.envoyer(c.j.id,{t:"bq:pos",p:i+1,n:i===0?1:0})});
  var b=el("div","bql");w.appendChild(b);btn(b,"Rejouer","btn sun",ouvrir);
  btn(b,"Changer de jeu","btn",function(){etat="";O.tous({t:"bq:fin"});O.jeux()});
 }
@@ -142,7 +142,8 @@ function fin(rang){
  function final(){
   var E=equipes(),bm=Math.min.apply(0,hist.map(function(c){return c.best})),mj=hist.find(function(c){return c.best===bm}).j;
   var w=ecran("Équipe gagnante : "+E[0].nom,E.map(function(e){return e.nom+" : "+e.pts+" pts"}));
-  E.forEach(function(e,i){e.m.forEach(function(j){var n=(i===0?2:i===1?1:0)+(j===mj?1:0);if(n&&window.donnerPieces)donnerPieces(j.id,n);O.envoyer(j.id,{t:"bq:pos",p:i+1,n:n})})});
+  if(window.Scores){Scores.ajouter(E[0].m.map(function(j){return j.id}),1);Scores.ajouter(mj.id,1)}
+  E.forEach(function(e,i){e.m.forEach(function(j){O.envoyer(j.id,{t:"bq:pos",p:i+1,n:(i===0?1:0)+(j===mj?1:0)})})});
   BQ.confettis(w);btn(w,"Rejouer","btn sun",ouvrir);btn(w,"Changer de jeu","btn",function(){etat="";O.tous({t:"bq:fin"});O.jeux()})}
  ecran("Course "+(manche+1)+"/"+courses(),rang.map(function(c){return c.j.name+" : "+temps(c.total)+", meilleur "+temps(c.best)}),"Continuer",classEq);
 }
