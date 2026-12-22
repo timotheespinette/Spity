@@ -12,10 +12,8 @@ var JEUX=[
    info:"Questions, buzzer et QCM : réponds vite et juste depuis ton téléphone, seul ou en équipes."},
   {id:"manoir", nom:"Caméléon", sous:"Déduction sociale", fond:"jeux/cameleon.png", couleurs:["#2fb86a","#0f6b3b"], dispo:true, equipes:false, local:false, min:4, max:15,
    info:"Des intrus se cachent parmi vous, déguisés en joueurs ordinaires. Remplis tes missions, observe les autres et vote pour démasquer les coupables avant qu’il ne soit trop tard."},
-  {id:"battest", nom:"Bat-Test", sous:"Blindtest", fond:"", couleurs:["#6a4bd6","#2a1470"], dispo:false, equipes:true, local:true, min:2, max:20,
-   info:"Reconnais la chanson le plus vite possible, seul ou en équipes."},
-  {id:"hasard", nom:"Pile ou Phoque", sous:"Jeu au hasard", fond:"", couleurs:["#9ee3ff","#3f8fc4"], dispo:true, hasard:true,
-   info:"Un jeu et un mode (solo ou équipes) tirés au hasard."}
+  {id:"banquise", nom:"Banquise GP", sous:"Course", fond:"", couleurs:["#9ee3ff","#1f6f9e"], dispo:true, equipes:false, local:false, min:1, max:4,
+ info:"Pilote ta F1 ou ton phoque depuis ton téléphone."},
 ];
 
 /* 2) Code (ne pas toucher) */
