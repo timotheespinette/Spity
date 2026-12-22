@@ -366,7 +366,7 @@ Equipes.init($("equipes"),{
   demarrer:function(equipes,j){
     if(j.id==="banquise"){
       var n=equipes.reduce(function(a,e){return a+e.joueurs.length},0);
-      if(n<4||equipes.some(function(e){return e.joueurs.length>3}))return toast("4 à 12 joueurs, 3 maximum par équipe.");
+      if(n<2||equipes.some(function(e){return e.joueurs.length>3}))return toast("2 à 12 joueurs, 3 maximum par équipe.");
       return Banquise.hote.ouvrir(equipes);
     }
     if(j.id==="bzzz")return ouvrirBzzz(j,"equipes");
