@@ -12,7 +12,7 @@ var JEUX=[
    info:"Questions, buzzer et QCM : réponds vite et juste depuis ton téléphone, seul ou en équipes."},
   {id:"manoir", nom:"Caméléon", sous:"Déduction sociale", fond:"jeux/cameleon.png", couleurs:["#2fb86a","#0f6b3b"], dispo:true, equipes:false, local:false, min:4, max:15,
    info:"Des intrus se cachent parmi vous, déguisés en joueurs ordinaires. Remplis tes missions, observe les autres et vote pour démasquer les coupables avant qu’il ne soit trop tard."},
-  {id:"banquise", nom:"Banquise GP", sous:"Course", fond:"", couleurs:["#9ee3ff","#1f6f9e"], dispo:true, equipes:true, min:1, max:12, eqMin:2, eqMax:4,,
+  {id:"banquise", nom:"Banquise GP", sous:"Course", fond:"", couleurs:["#9ee3ff","#1f6f9e"], dispo:true, equipes:true, min:1, max:12, eqMin:2, eqMax:4,
  info:"Pilote ta F1 ou ton phoque depuis ton téléphone."},
 ];
 
