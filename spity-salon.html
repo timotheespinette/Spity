@@ -165,6 +165,8 @@ body{animation:in .35s ease-out}
 <section id="mnHote" class="scr"></section>
 <section id="mnTel" class="scr"></section>
 <section id="mnMenu" class="scr"></section>
+<section id="bqHote" class="scr"></section>
+<section id="bqTel" class="scr"></section>
 
 <div id="scan"><video id="vid" playsinline muted></video><button class="btn" id="scX">Fermer</button></div>
 <input type="file" id="qrFile" accept="image/*" capture="environment" hidden>
@@ -196,6 +198,8 @@ body{animation:in .35s ease-out}
 <script src="cameleon/spity-cameleon-vote.js"></script>
 <script src="cameleon/spity-cameleon-partie.js"></script>
 <script src="cameleon/spity-cameleon-menu.js"></script>
+<script src="banquise/spity-banquise-config.js"></script>
+<script src="banquise/spity-banquise.js"></script>
 <script>
 var DEMO=false,PRE="spity-",FISH="salon/image/spity-poisson-face.png";
 var MODE_LOCAL=new URLSearchParams(location.search).get("mode")==="local";
@@ -268,7 +272,8 @@ function fill(el,l){el.innerHTML="";l.forEach(function(p){
   el.appendChild(d);shown[p.id]=1})}
 function render(){var L=[],R=[];P.forEach(function(p,i){(i%2?R:L).push(p)});fill($("sl"),L);fill($("sr"),R);
   var n=P.length;$("host").classList.toggle("dense",n>8);
-  window.Jeux&&Jeux.joueurs(P);window.UnderSea&&UnderSea.joueurs(P);window.Equipes&&Equipes.joueurs(P);window.ManoirMenu&&ManoirMenu.joueurs(P);}
+  window.Jeux&&Jeux.joueurs(P);window.UnderSea&&UnderSea.joueurs(P);window.Equipes&&Equipes.joueurs(P);window.ManoirMenu&&ManoirMenu.joueurs(P);
+  window.Banquise&&Banquise.hote.joueurs();}
 function burst(el){
   if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
@@ -290,6 +295,7 @@ function addPlayer(p){
     window.ManoirPartie && ManoirPartie.hote.sync && ManoirPartie.hote.sync(p.uid, p.id);
     window.UsPartie && UsPartie.hote.sync && UsPartie.hote.sync(p.uid, p.id);
     window.BzzzPartie && BzzzPartie.hote.sync && BzzzPartie.hote.sync(p.uid, p.id);
+    window.Banquise && Banquise.hote.sync && Banquise.hote.sync(p.uid, p.id);
     return;
   }
   if(P.length>=20||P.some(function(x){return x.id===p.id}))return;
@@ -311,6 +317,7 @@ function startHost(tries){
       else if(String(m.t).indexOf("us:")===0)UsPartie.hote.recevoir(id,m);
       else if(String(m.t).indexOf("mn:")===0)ManoirPartie.hote.recevoir(id,m);
       else if(String(m.t).indexOf("bz:")===0)BzzzPartie.hote.recevoir(id,m);
+      else if(String(m.t).indexOf("bq:")===0)Banquise.hote.recevoir(id,m);
     },
     leave:function(id){
       if($("host").classList.contains("on")){
@@ -375,6 +382,7 @@ Jeux.init($("games"),{
   retour:function(){show(MODE_LOCAL?"local":"host")},
   bientot:function(){toast("Bientôt disponible")},
   choisir:function(j,mode){
+    if(j.id==="banquise")return Banquise.hote.ouvrir();
     if(j.id==="manoir")return ouvrirManoir();
     if(mode==="equipes")return ouvrirEquipes(j);
     if(j.id==="bzzz")return ouvrirBzzz(j,"solo");
@@ -396,6 +404,11 @@ BzzzPartie.hote.init({local:MODE_LOCAL,root:$("bzHote"),joueurs:function(){retur
   envoyer:function(id,m){H&&H.send(id,m)},tous:function(m){H&&H.all(m)},
   afficher:show,toast:toast,menu:function(){show("bzzz")},jeux:function(){show("games")}});
 BzzzPartie.tel.init({root:$("bzTel"),envoyer:function(m){C&&C.send(m)},afficher:show});
+
+Banquise.hote.init({root:$("bqHote"),joueurs:function(){return P},
+  envoyer:function(id,m){H&&H.send(id,m)},tous:function(m){H&&H.all(m)},
+  afficher:show,jeux:function(){show("games")}});
+Banquise.tel.init({root:$("bqTel"),envoyer:function(m){C&&C.send(m)},afficher:show});
 
 LocalUnderSea.init($("usLocal"));
 Local.init($("local"),{
@@ -466,6 +479,7 @@ function connecterJoueur(force){
       if(String(m.t).indexOf("mn:")===0)return ManoirPartie.tel.recevoir(m);
       if(String(m.t).indexOf("bz:")===0)return BzzzPartie.tel.recevoir(m);
       if(String(m.t).indexOf("us:")===0)return UsPartie.tel.recevoir(m);
+      if(String(m.t).indexOf("bq:")===0)return Banquise.tel.recevoir(m);
 
       if(m.t==="role")$("wGo").hidden=!m.chef;
       if(m.t==="start")toast("La partie démarre !");
