@@ -383,7 +383,7 @@ Jeux.init($("games"),{
   retour:function(){show(MODE_LOCAL?"local":"host")},
   bientot:function(){toast("Bientôt disponible")},
   choisir:function(j,mode){
-    if(j.id==="banquise")return Banquise.hote.ouvrir();
+    if(j.id==="banquise")return mode==="equipes"?ouvrirEquipes(j):Banquise.hote.ouvrir();
     if(j.id==="manoir")return ouvrirManoir();
     if(mode==="equipes")return ouvrirEquipes(j);
     if(j.id==="bzzz")return ouvrirBzzz(j,"solo");
