@@ -10,8 +10,8 @@ function rond(g,x,y,rx,ry,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0
 function rect(g,x,y,w,h,c,arrondi){g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,arrondi||0);g.fill()}
 function forme(g,chemin,c){g.fillStyle=c;g.fill(new Path2D(chemin))}
 
-BQ_vehicule("f1","F1");
 BQ_vehicule("phoque","Phoque");
+BQ_vehicule("f1","F1");
 
 /* Exemple : retire les deux lignes qui ouvrent et ferment le commentaire pour l'activer. */
 /*
