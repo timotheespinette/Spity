@@ -1,0 +1,10 @@
+/* AJOUTER UN CIRCUIT = copier un bloc BQ_circuit.
+   L = ligne droite (mètres) ; D / G = virage droite / gauche (degrés, rayon).
+   options : rot (rotation), image (fond de la carte du menu). */
+window.BQ_CIRCUITS=[];
+function BQ_circuit(nom,couleur,trace,options){
+ BQ_CIRCUITS.push(Object.assign({nom:nom,couleur:couleur,trace:trace,rot:0,image:""},options));
+}
+BQ_circuit("Spa-Francorchamps","#2d4f2b",
+ [["L",250],["D",145,20],["L",450],["G",40,95],["D",50,135],["G",25,180],["L",840],["D",85,42],["L",35],["G",80,38],["L",65],["D",80,85],["L",330],["D",150,52],["L",290],["G",85,65],["L",350],["G",110,125],["L",420],["D",80,45],["L",45],["G",65,55],["L",320],["D",75,65],["L",260],["D",115,120],["L",680],["G",25,400],["L",640],["D",90,25],["L",20],["G",80,30]],
+ {rot:-20});
