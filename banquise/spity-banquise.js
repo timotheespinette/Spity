@@ -149,13 +149,17 @@ function fin(rang){
  var e=ecran("Course "+(manche+1)+"/"+courses());
  tableau(e.d,["#","Pilote","Équipe","Pénalité","Temps total","Meilleur tour"],rang.map(function(c,i){return[i+1,c.j.name,c.eq.nom,"+"+c.penT.toFixed(1)+" s",temps(c.total),temps(c.best)]}));
  var derniere=manche+1>=courses();
+ if(!derniere){e.d.appendChild(el("h3",null,"Classement provisoire des équipes"));
+  tableau(e.d,["#","Équipe","Points","Temps total"],EQ.slice().sort(function(a,b){return b.pts-a.pts||a.total-b.total}).map(function(q,i){return[i+1,q.nom,q.pts,temps(q.total)]}))}
  btn(e.w,derniere?"Résultats":"Course suivante","btn sun",derniere?final:function(){manche++;lancer()});
 }
 function final(){
  var E=EQ.slice().sort(function(a,b){return b.pts-a.pts||a.total-b.total}),bm=Math.min.apply(0,hist.map(function(c){return c.best})),mj=hist.find(function(c){return c.best===bm}).j;
  var e=ecran("Équipe gagnante : "+E[0].nom);
  tableau(e.d,["#","Équipe","Points","Temps total"],E.map(function(q,i){return[i+1,q.nom,q.pts,temps(q.total)]}));
- tableau(e.d,["Pilote","Temps total","Meilleur tour"],hist.map(function(c){return[c.j.name,temps(c.total),temps(c.best)+(c.best===bm?" ★":"")]}));
+ var D=[];hist.forEach(function(c){var x=D.find(function(y){return y.j===c.j});if(!x)D.push(x={j:c.j,n:0,p:0,t:0,b:c.best});x.n++;x.p+=c.pts;x.t+=c.total;x.b=Math.min(x.b,c.best)});
+ D.sort(function(a,b){return b.p/b.n-a.p/a.n||a.t/a.n-b.t/b.n});
+ tableau(e.d,["Pilote","Courses","Points","Temps total","Meilleur tour"],D.map(function(x){return[x.j.name,x.n,x.p,temps(x.t),temps(x.b)+(x.b===bm?" ★":"")]}));
  if(window.Scores){Scores.ajouter(E[0].m.map(function(j){return j.id}),1);Scores.ajouter(mj.id,1)}
  E.forEach(function(q,i){q.m.forEach(function(j){O.envoyer(j.id,{t:"bq:pos",p:i+1,n:(i===0?1:0)+(j===mj?1:0)})})});
  BQ.confettis(e.w);var b=el("div","bql");e.w.appendChild(b);btn(b,"Rejouer","btn sun",ouvrir);
