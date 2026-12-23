@@ -17,6 +17,8 @@ function vehicule(g,id,col,dir,t,ou,vit){
 function piste(c){
  var x=0,y=0,cap=0,P=[[0,0]],R=Math.PI/180;
  function av(d){x+=Math.sin(cap*R)*d;y-=Math.cos(cap*R)*d;P.push([x,y])}
+ var Q=c.points;if(Q)Q.forEach(function(b,i){var n=Q.length,a=Q[(i+n-1)%n],d=Q[(i+1)%n],e=Q[(i+2)%n],m=Math.ceil(Math.hypot(d[0]-b[0],d[1]-b[1])/4);
+  for(var k=1;k<=m;k++){var u=k/m;if(i===n-1&&k===m)break;P.push([0,1].map(function(j){return .5*(2*b[j]+(d[j]-a[j])*u+(2*a[j]-5*b[j]+4*d[j]-e[j])*u*u+(3*b[j]-a[j]-3*d[j]+e[j])*u*u*u)}))}});
  c.trace.forEach(function(s){var arc=s[0]!=="L",sens=s[0]==="G"?-1:1,L=arc?s[1]*R*s[2]:s[1],n=Math.ceil(L/4);
   for(var i=0;i<n;i++){if(arc)cap+=sens*s[1]/n/2;av(L/n);if(arc)cap+=sens*s[1]/n/2}});
  var n=Math.ceil(Math.hypot(x,y)/4),sx=x,sy=y;for(var i=1;i<n;i++)P.push([sx*(1-i/n),sy*(1-i/n)]);
@@ -64,6 +66,7 @@ function lancer(){
  C=pilotes().map(function(j,i){var gx=i%2?2.8:-2.8,gy=16+i*8,o=s(j.id);o.k=[0,0,0,0];
   return{j:j,o:o,x:gx*Math.cos(a)-gy*Math.sin(a),y:gx*Math.sin(a)+gy*Math.cos(a),a:a,v:0,st:0,idx:0,prog:-(gy/4|0),tour:0,debut:0,pen:0,penT:0,faute:false,best:0,total:0,drs:false,ouv:0,eq:EQ&&EQ[i]}});
  C.forEach(function(c){c.idx=(c.prog+T.P.length)%T.P.length});
+ BQ.dernier=function(c){return c.tour===opt.tours-1};
  BQP.init(T,C,opt,function(id,n){O.envoyer(id,{t:"bq:pouv",n:n})});
  root.innerHTML="";cv=el("canvas","bqc");cv.width=1200;cv.height=700;root.appendChild(cv);g=cv.getContext("2d");
  btn(root,"✕","bqa",ouvrir).style.right="8px";
@@ -75,7 +78,7 @@ function physique(c,dt,now,leader){
  for(var d=-12;d<=12;d++){var i=(c.idx+d+N)%N,q=(P[i][0]-c.x)**2+(P[i][1]-c.y)**2;if(q<best){best=q;bi=i}}
  var diff=bi-c.idx;if(diff>N/2)diff-=N;if(diff<-N/2)diff+=N;c.prog+=diff;c.idx=bi;
  /* coupe trop large : on reste accroché au dernier point de piste, pas de raccourci */
- var herbe=Math.sqrt(best)>12,hors=Math.sqrt(best)>8.5;
+ var herbe=!c.rc&&Math.sqrt(best)>12,hors=!c.rc&&Math.sqrt(best)>8.5;
  var res=herbe?.35*Math.abs(c.v):0,tr=120/78400*(c.drs?.64:1)*(1+1.25*Math.abs(c.st))*c.v*c.v,f=k[2],b=k[3];
  if(f&&!b)c.v+=(c.v<0?260:(herbe?102:120)-tr-res)*dt;
  else if(b&&!f)c.v=c.v>0?Math.max(0,c.v-(260+tr+res)*dt):c.v-(55-res)*dt;
