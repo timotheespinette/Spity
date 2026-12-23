@@ -72,3 +72,10 @@
 /* Choix du véhicule : pastilles de couleur à taille fixe */
 #bqTel .bqs{display:grid;grid-template-columns:repeat(5,min(11vh,7vw));gap:min(2vh,1.2vw)}
 #bqTel .bqs>button{width:min(11vh,7vw)!important;height:min(11vh,7vw)!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border-radius:50%!important;border:3px solid #fff}
+
+/* Tableaux de résultats */
+.bqres{max-height:62vh;max-width:94%;overflow:auto;display:grid;gap:14px}
+.bqtab{border-collapse:collapse;background:#0b2a4acc;border-radius:16px;overflow:hidden;font-size:1.2rem;text-align:center}
+.bqtab th{background:#7a4fd0}
+.bqtab th,.bqtab td{padding:8px 16px}
+.bqtab tr:nth-child(2) td{color:#ffd04a}
