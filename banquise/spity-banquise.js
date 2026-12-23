@@ -27,7 +27,7 @@ function piste(c){
 }
 
 /* ---------- Hôte ---------- */
-var O,root,S={},opt={tours:3,drs:true,pen:false,pouv:true},ci=0,etat="",reg=false,T,C,cv,g,raf,t0,depart;
+var O,root,S={},opt={tours:3,drs:true,pen:false,pouv:true,hasard:false},ci=0,etat="",reg=false,T,C,cv,g,raf,t0,depart;
 function liste(){return O.joueurs().filter(function(p){return !p.offline}).slice(0,4)}
 function s(id){return S[id]||(S[id]={v:"f1",col:["#e01818","#1874e0","#18b060","#f0a000"][Object.keys(S).length%4],pret:false,k:[0,0,0,0]})}
 var EQ=null,manche=0,hist=[],rec=[],jeton=0;
@@ -52,12 +52,14 @@ function menu(){
  var r=el("div","bql"),m=el("div","bqm",CI[ci].nom);m.style.backgroundColor=CI[ci].couleur;if(CI[ci].image)m.style.backgroundImage="url("+CI[ci].image+")";
  function ch(d){ci=(ci+d+CI.length)%CI.length;menu()}
  btn(r,"◀","btn",function(){ch(-1)});r.appendChild(m);BQ.apercuPiste(m,piste(CI[ci]));btn(r,"▶","btn",function(){ch(1)});w.appendChild(r);
+ btn(w,"🎲 Circuit au hasard : "+(opt.hasard?"Oui":"Non"),opt.hasard?"btn sun":"btn",function(){opt.hasard=!opt.hasard;menu()});
  var J=gens(),ok=J.length&&J.every(function(j){return s(j.id).pret});
  BQ.puces(w,J,s);
  var b=btn(w,"Démarrer","btn sun",lancer);b.disabled=!ok;b.style.opacity=ok?1:.5;
  if(!EQ&&O.joueurs().length>4)w.appendChild(el("div",null,"Solo : seuls les 4 premiers joueurs courent."));
 }
 function lancer(){
+ if(opt.hasard)ci=Math.random()*CI.length|0;
  T=piste(CI[ci]);var a=T.a;
  C=pilotes().map(function(j,i){var gx=i%2?2.8:-2.8,gy=16+i*8,o=s(j.id);o.k=[0,0,0,0];
   return{j:j,o:o,x:gx*Math.cos(a)-gy*Math.sin(a),y:gx*Math.sin(a)+gy*Math.cos(a),a:a,v:0,st:0,idx:0,prog:-(gy/4|0),tour:0,debut:0,pen:0,penT:0,faute:false,best:0,total:0,drs:false,ouv:0,eq:EQ&&EQ[i]}});
