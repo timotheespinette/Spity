@@ -42,16 +42,23 @@ BQ_vehicule("orque","Orque",function(g,couleur,volant,t,boost,vitesse){
  g.restore();
 });
 
+/* Luge : patins qui braquent, pilote qui se penche, gerbes de neige */
+BQ_vehicule("luge","Luge",function(g,couleur,volant,t,boost,vitesse){
+ var v=Math.min(1,vitesse/200),saut=Math.sin(t/60)*1.5*v,penche=volant*14;
+ if(v>.25)for(var i=0;i<10;i++){var a=(t/280+i/10)%1,s=i%2?1:-1;rond(g,s*(32+a*22)-volant*a*25,45+a*65,3+a*7,3+a*7,"rgba(255,255,255,"+(1-a)*v+")")}
+ if(boost>.1)[-12,12].forEach(function(x){var l=(30+Math.sin(t/35+x)*9)*boost;forme(g,"M"+(x-9)+" 64L"+x+" "+(64+l*1.4)+"L"+(x+9)+" 64Z","#ff7a00");forme(g,"M"+(x-4)+" 64L"+x+" "+(64+l*.7)+"L"+(x+4)+" 64Z","#ffe14a")});
+ g.save();g.translate(saut,0);g.rotate(volant*.1);
+ [-1,1].forEach(function(s){g.save();g.translate(s*33,-30);g.rotate(volant*.35);forme(g,"M-4 -40Q0 -62 "+(-s*12)+" -58L"+(-s*10)+" -52Q-1 -54 4 -40V8H-4Z","#8fa3b5");g.restore();rect(g,s*33-4,-30,8,92,"#8fa3b5",4)});
+ rect(g,-36,-30,72,7,"#5b3a1e",3);rect(g,-36,42,72,7,"#5b3a1e",3);
+ [-20,-6,8].forEach(function(x){rect(g,x,-52,12,116,"#b97a3f",6)});
+ rect(g,-24,48,48,12,couleur,5);
+ var y=boost*14;                                        // le pilote se couche avec le boost
+ forme(g,"M"+penche+" "+(10+y)+"Q"+(Math.sin(t/90)*18*v-volant*22)+" "+(48+y)+" "+(Math.sin(t/120)*22*v-volant*30)+" "+(72+y)+"L"+(penche+14)+" "+(14+y)+"Z","#e0483c");
+ rond(g,penche*.6,8+y,21,27,couleur);
+ [-1,1].forEach(function(s){rond(g,s*22+penche*.4,-12+y-s*volant*10,7,14,couleur);rond(g,s*22+penche*.4,-24+y-s*volant*10,7,7,"#222")});
+ rond(g,penche,-6+y,17,17,"#f2c9a0");rond(g,penche,-2+y,17,14,"#2b6fd0");rond(g,penche,10+y,6,6,"#fff");
+ g.restore();
+});
+
 BQ_vehicule("phoque","Phoque");
 BQ_vehicule("f1","F1");
-
-/* Exemple : retire les deux lignes qui ouvrent et ferment le commentaire pour l'activer. */
-/*
-BQ_vehicule("luge","Luge",function(g,couleur,volant,t,boost){
- rect(g,-34,-60,8,130,"#8a5a2b",4);                        // patin gauche
- rect(g,26,-60,8,130,"#8a5a2b",4);                         // patin droit
- forme(g,"M0 -90L28 -45V65H-28V-45Z",couleur);             // coque
- rond(g,volant*5,10,16,16,"#222");                         // tête du pilote
- if(boost>.1)rond(g,0,82,8,12+Math.sin(t/40)*4,"#ffb020"); // flamme
-});
-*/
