@@ -65,8 +65,8 @@
 
 /* Deux images de décor autour du choix du circuit */
 .bql:has(>.bqm)::before,.bql:has(>.bqm)::after{content:"";width:13vw;height:40vh;flex:none;background:center/contain no-repeat}
-.bql:has(>.bqm)::before{background-image:url("jeux/Pingouin.png")}
-.bql:has(>.bqm)::after{background-image:url("jeux/Orque.png")}
+.bql:has(>.bqm)::before{background-image:url("../jeux/Pingouin.png")}
+.bql:has(>.bqm)::after{background-image:url("../jeux/Orque.png")}
 #bqHote .bqm{width:min(46vw,560px)}
 
 /* Choix du véhicule : pastilles de couleur à taille fixe */
