@@ -27,7 +27,7 @@ function piste(c){
 }
 
 /* ---------- Hôte ---------- */
-var O,root,S={},opt={tours:3,drs:true,pen:true,pouv:true},ci=0,etat="",reg=false,T,C,cv,g,raf,t0,depart;
+var O,root,S={},opt={tours:3,drs:true,pen:false,pouv:true},ci=0,etat="",reg=false,T,C,cv,g,raf,t0,depart;
 function liste(){return O.joueurs().filter(function(p){return !p.offline}).slice(0,4)}
 function s(id){return S[id]||(S[id]={v:"f1",col:["#e01818","#1874e0","#18b060","#f0a000"][Object.keys(S).length%4],pret:false,k:[0,0,0,0]})}
 var EQ=null,manche=0,hist=[],rec=[],jeton=0;
