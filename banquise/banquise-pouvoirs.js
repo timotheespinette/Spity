@@ -1,6 +1,6 @@
 /* Décor banquise, murs et pouvoirs (carrés de glace) */
 (function(){
-var T,C,on,dire,cubes,objets,deco,pingouins,temps=0;
+var plaques,glisse,T,C,on,dire,cubes,objets,deco,pingouins,temps=0;
 var NOM={boost:"🚀",turbo:"⚡",missile:"🐟",guide:"🎯",huile:"🧊",bouclier:"🛡️"};
 /* plus on est loin derrière, meilleurs sont les cadeaux */
 var LOTS=[["huile","huile","bouclier","boost"],["boost","missile","bouclier","huile"],["turbo","turbo","guide","guide","missile"]];
@@ -17,6 +17,8 @@ window.BQP={
  init:function(t,voitures,opt,envoyer){
   T=t;C=voitures;on=opt.pouv;dire=envoyer;objets=[];cubes=[];deco=[];pingouins=[];
   var P=T.P,N=P.length;
+  function places(l){return(l||[]).map(function(f){var i=Math.floor(f*N);return{p:P[i],i:i}})}
+  plaques=places(T.c.plaques);glisse=places(T.c.glisse);
   C.forEach(function(c){c.obj=null;c.turbo=c.toupie=c.bouclier=0;c.appui=0});
   if(on)for(var k=1;k<9;k++){var i=Math.floor(k*N/9);[-4.5,0,4.5].forEach(function(d){cubes.push({p:cote(i,d),r:0})})}
   for(var i=0;i<N;i+=7){var p=cote(i,(i%2?1:-1)*(22+i*13%11));
@@ -28,6 +30,9 @@ window.BQP={
   trait(84,"#bfe6f7");trait(76,"#eef9ff");
   g.lineCap="butt";trait(25,"#e0483c");trait(25,"#fff",[4,4]);
   g.lineCap="round";trait(22.4,"#4f9a62");trait(14.9,"#fff");trait(14,"#3b4350");trait(.35,"#ffffff55",[3,6]);g.setLineDash([]);
+  glisse.forEach(function(z){oval(g,z.p[0],z.p[1],7,7,"#bfefffaa");oval(g,z.p[0]-2,z.p[1]-2,2.5,1,"#fff")});
+  plaques.forEach(function(z){var n=T.P[(z.i+1)%T.P.length];g.save();g.translate(z.p[0],z.p[1]);g.rotate(Math.atan2(n[0]-z.p[0],z.p[1]-n[1]));g.fillStyle="#ff8a1f";g.fillRect(-5,-5,10,10);
+   for(var k=0;k<3;k++){var y=3-((temps*9+k*3.3)%10)+2;g.fillStyle="#fff";g.beginPath();g.moveTo(-3,y+1.5);g.lineTo(0,y-1);g.lineTo(3,y+1.5);g.lineTo(0,y+.3);g.fill()}g.restore()});
   deco.forEach(function(d){var x=d.p[0],y=d.p[1];if(!pres(d.p,c.x,c.y,170))return;
    if(d.k<1)igloo(g,x,y);else if(d.k<2){pingouin(g,x,y,1.6);pingouin(g,x+4,y+2,1)}else glacon(g,x,y)});
  },
@@ -43,6 +48,8 @@ window.BQP={
  },
  /* mur : on glisse le long sans pouvoir le traverser */
  mur:function(c,dt){
+  if(plaques.some(function(z){return pres(z.p,c.x,c.y,6)}))c.turbo=Math.max(c.turbo,.8);
+  if(glisse.some(function(z){return pres(z.p,c.x,c.y,7)}))c.a+=c.st*dt*.9*Math.min(1,c.v/100);
   var p=T.P[c.idx],dx=c.x-p[0],dy=c.y-p[1],d=Math.hypot(dx,dy);
   if(d>10){c.x=p[0]+dx*10/d;c.y=p[1]+dy*10/d;c.v*=Math.pow(.5,dt)}
   if(c.turbo>0){c.turbo-=dt;c.v=Math.min(400,c.v+220*dt)}
